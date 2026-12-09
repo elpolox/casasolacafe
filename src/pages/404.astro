@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { routes, useT } from '../i18n/ui';
+import { withBase } from '../lib/base';
+
+const t = useT('es');
+const en = useT('en');
+const es = routes('es');
+const english = routes('en');
+---
+
+<Base
+  lang="es"
+  title={t.meta.notFoundTitle}
+  description={t.meta.notFound}
+  pathname={withBase('/404/')}
+  alternateEs={es.home}
+  alternateEn={english.home}
+>
+  <main id="contenido" class="section">
+    <div class="wrap">
+      <p class="kicker">404</p>
+      <h1 class="title">{t.meta.notFound}</h1>
+      <p class="lede">{en.meta.notFound}</p>
+      <div class="btns">
+        <a class="btn btn-ink" href={es.home}>{t.meta.homeAgain}</a>
+        <a class="btn btn-ink" href={english.home}>{en.meta.homeAgain}</a>
+      </div>
+    </div>
+  </main>
+</Base>

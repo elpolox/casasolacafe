@@ -1,0 +1,121 @@
+---
+import { getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BlogCards from '../components/BlogCards.astro';
+import Base from '../layouts/Base.astro';
+import { galleryById } from '../data/gallery';
+import { site } from '../data/site';
+import { routes, tagLabel, useT, type Lang } from '../i18n/ui';
+import { formatDate, postsFor, readingMinutes, relatedPosts } from '../lib/blog';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+const { lang, slug } = Astro.props;
+const t = useT(lang);
+const r = routes(lang);
+const mine = await postsFor(lang);
+const other = await postsFor(lang === 'es' ? 'en' : 'es');
+const post = mine.find((item) => item.data.slug === slug);
+if (!post) {
+  throw new Error(`Missing ${lang} post: ${slug}`);
+}
+const translation = other.find((item) => item.data.translationKey === post.data.translationKey);
+const alternateEs = lang === 'es'
+  ? r.post(post.data.slug)
+  : translation
+    ? routes('es').post(translation.data.slug)
+    : routes('es').blog;
+const alternateEn = lang === 'en'
+  ? r.post(post.data.slug)
+  : translation
+    ? routes('en').post(translation.data.slug)
+    : routes('en').blog;
+const alternateHref = lang === 'es' ? alternateEn : alternateEs;
+const { Content } = await render(post);
+const shot = galleryById(post.data.cover);
+const image = shot ? await getImage({ src: shot.src, width: 1400, format: 'webp', quality: 74 }) : null;
+const related = relatedPosts(mine, post);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString().slice(0, 10),
+  inLanguage: lang === 'es' ? 'es-MX' : 'en',
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  mainEntityOfPage: new URL(r.post(post.data.slug), site.url).href,
+  image: image ? new URL(image.src, site.url).href : undefined,
+};
+---
+
+<Base
+  lang={lang}
+  title={`${post.data.title} | ${site.name}`}
+  description={post.data.description}
+  pathname={r.post(post.data.slug)}
+  alternateEs={alternateEs}
+  alternateEn={alternateEn}
+  ogType="article"
+  ogImage={image?.src}
+  jsonLd={jsonLd}
+>
+  <main id="contenido" class="section" style="padding-top:clamp(2rem,5vw,3.4rem)">
+    <article class="wrap">
+      <p class="kicker">{t.blog.kicker}</p>
+      <h1 class="title" style="max-width:18ch">{post.data.title}</h1>
+      <hr class="rule" />
+      <p class="card-meta" style="margin:0.8rem 0 1.1rem">
+        <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{formatDate(post.data.pubDate, lang)}</time>
+        <span>{readingMinutes(post.body)} {t.blog.reading}</span>
+        <span>{t.blog.by}</span>
+      </p>
+      <div class="tag-row" style="margin-bottom:1.2rem">
+        {post.data.tags.map((tag) => <a class="tag" href={r.tag(tag)}>{tagLabel(lang, tag)}</a>)}
+      </div>
+      {
+        image && (
+          <img
+            class="post-hero-img"
+            src={image.src}
+            width={image.attributes.width}
+            height={image.attributes.height}
+            alt={shot?.alt[lang] ?? ''}
+          />
+        )
+      }
+      <div class="post-layout">
+        <div class="prose">
+          <Content />
+          <p><a href={r.blog}>{t.blog.back}</a></p>
+        </div>
+        <aside class="post-side">
+          <p class="footer-title" style="color:var(--terra-ink)">{t.blog.tags}</p>
+          <div class="tag-row">
+            {post.data.tags.map((tag) => <a class="tag" href={r.tag(tag)}>{tagLabel(lang, tag)}</a>)}
+          </div>
+          {
+            translation && (
+              <p style="margin-top:1.2rem">
+                <a class="btn btn-ink" href={alternateHref} hreflang={lang === 'es' ? 'en' : 'es'}>
+                  {t.blog.translation}
+                </a>
+              </p>
+            )
+          }
+        </aside>
+      </div>
+    </article>
+    {
+      related.length > 0 && (
+        <div class="wrap" style="margin-top:3rem">
+          <h2 class="title" style="font-size:clamp(1.8rem,3vw,2.6rem)">{t.blog.related}</h2>
+          <div style="height:1rem"></div>
+          <BlogCards lang={lang} posts={related} />
+        </div>
+      )
+    }
+  </main>
+</Base>

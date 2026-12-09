@@ -1,0 +1,66 @@
+---
+import { payments, services, site, week } from '../data/site';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<section class="section band-dark" id="horarios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">{t.visit.kicker}</p>
+      <h2 class="title">{t.visit.title}</h2>
+      <hr class="rule" />
+    </div>
+    <div class="visit-grid">
+      <div class="panel reveal">
+        <h3>{t.visit.kitchen}</h3>
+        <ul class="days">
+          {
+            week.map((day) => (
+              <li data-weekday={day.key} class:list={[{ 'is-closed': !day.open }]}>
+                <span>
+                  {day[lang]}
+                  <span class="today-flag">{t.visit.today}</span>
+                </span>
+                <span>{day.open ? site.hours.display : t.visit.closedLabel}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>{t.visit.servicesTitle}</h3>
+        <ul class="services">
+          {services[lang].map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="group-note">{t.visit.groupLead}</p>
+        <ul class="contact-list">
+          <li>
+            <a href={site.phoneTel}>{t.visit.phone}: {site.phoneDisplay}</a>
+          </li>
+          <li>
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">{t.visit.whatsapp}</a>
+          </li>
+          {site.emails.map((email) => (
+            <li>
+              <a href={`mailto:${email}`}>{email}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>{t.visit.payTitle}</h3>
+        <div class="pay-row">
+          {payments.map((pay) => (
+            <img src={pay.src} alt={pay.alt} width={pay.width} height={pay.height} loading="lazy" />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

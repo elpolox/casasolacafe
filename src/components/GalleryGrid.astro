@@ -1,0 +1,95 @@
+---
+import { gallery, homeGalleryIds, type Mood } from '../data/gallery';
+import { routes, useT, type Lang } from '../i18n/ui';
+import { optimize } from '../lib/media';
+
+interface Props {
+  lang: Lang;
+  variant?: 'preview' | 'full';
+}
+const { lang, variant = 'full' } = Astro.props;
+const t = useT(lang);
+const r = routes(lang);
+const source = variant === 'preview'
+  ? homeGalleryIds.map((id) => gallery.find((item) => item.id === id)).filter((item) => item != null)
+  : gallery;
+const prepared = await Promise.all(source.map((item) => optimize(item)));
+const moods: Mood[] = ['oro', 'ventana', 'vela', 'mesa', 'casa', 'fiesta', 'bebidas', 'cafe', 'postres'];
+---
+
+<section class="section" id="galeria">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">{t.gallery.kicker}</p>
+      {variant === 'full' ? <h1 class="title">{t.gallery.title}</h1> : <h2 class="title">{t.gallery.title}</h2>}
+      <hr class="rule" />
+      <p class="lede">{t.gallery.lede}</p>
+    </div>
+
+    {
+      variant === 'full' && (
+        <ul class="filters" data-filters>
+          <li>
+            <button type="button" data-mood="all" aria-pressed="true">{t.gallery.all}</button>
+          </li>
+          {moods.map((mood) => (
+            <li>
+              <button type="button" data-mood={mood} aria-pressed="false">{t.gallery.moods[mood]}</button>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <div class="mosaic">
+      {
+        prepared.map(({ item, full, small }, index) => (
+          <button
+            type="button"
+            class:list={['tile', item.layout, 'reveal']}
+            data-lightbox-open
+            data-moods={item.moods.join(',')}
+            data-full={full.src}
+            data-alt={item.alt[lang]}
+            data-caption={item.caption[lang]}
+          >
+            <img
+              src={small.src}
+              srcset={`${small.src} 720w, ${full.src} 1280w`}
+              sizes="(min-width: 1100px) 36vw, (min-width: 700px) 48vw, 100vw"
+              width={full.attributes.width}
+              height={full.attributes.height}
+              alt={item.alt[lang]}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+            <span class="tile-caption" aria-hidden="true">{item.caption[lang]}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      variant === 'preview' && (
+        <p style="margin-top:1.3rem">
+          <a class="btn btn-ink" href={r.gallery}>{t.gallery.more}</a>
+        </p>
+      )
+    }
+  </div>
+
+  <dialog class="lightbox" data-lightbox aria-label={t.gallery.dialog}>
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span data-lightbox-count>1</span>
+        <button class="icon-btn" type="button" data-lightbox-close>{t.gallery.close}</button>
+      </div>
+      <img alt="" width="1280" height="1600" />
+      <div class="lightbox-tools">
+        <button class="icon-btn" type="button" data-lightbox-prev aria-label={t.gallery.prev}>←</button>
+        <p data-lightbox-caption></p>
+        <button class="icon-btn" type="button" data-lightbox-next aria-label={t.gallery.next}>→</button>
+      </div>
+    </div>
+  </dialog>
+</section>

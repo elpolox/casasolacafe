@@ -1,0 +1,100 @@
+---
+import About from '../components/About.astro';
+import BlogCards from '../components/BlogCards.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import Hero from '../components/Hero.astro';
+import Location from '../components/Location.astro';
+import MenuBand from '../components/MenuBand.astro';
+import Reviews from '../components/Reviews.astro';
+import Visit from '../components/Visit.astro';
+import { awards, site, socials } from '../data/site';
+import { routes, useT, type Lang } from '../i18n/ui';
+import { postsFor } from '../lib/blog';
+import { heroImages } from '../lib/media';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const r = routes(lang);
+const hero = await heroImages();
+const posts = (await postsFor(lang)).slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CafeOrCoffeeShop',
+  name: site.name,
+  url: new URL(r.home, site.url).href,
+  image: new URL(hero.desktop.src, site.url).href,
+  servesCuisine: ['Breakfast', 'Brunch', 'Coffee'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.address.streetAddress}, ${site.address.neighborhood}`,
+    addressLocality: site.address.locality,
+    addressRegion: site.address.regionLong,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.countryCode,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: site.geo.lat,
+    longitude: site.geo.lng,
+  },
+  telephone: site.phoneSchema,
+  email: [...site.emails],
+  openingHours: 'Mo-Sa 07:30-13:30',
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [...site.hours.days],
+      opens: site.hours.open,
+      closes: site.hours.close,
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Sunday',
+      opens: '00:00',
+      closes: '00:00',
+    },
+  ],
+  paymentAccepted: 'Visa, Mastercard, American Express',
+  award: [...awards],
+  hasMenu: new URL(site.menus.es, site.url).href,
+  sameAs: socials.map((item) => item.href),
+};
+---
+
+<Base
+  lang={lang}
+  title={t.meta.homeTitle}
+  description={t.meta.homeDescription}
+  pathname={r.home}
+  alternateEs={routes('es').home}
+  alternateEn={routes('en').home}
+  ogImage={hero.desktop.src}
+  jsonLd={jsonLd}
+>
+  <main id="contenido">
+    <Hero lang={lang} hero={hero} />
+    <About lang={lang} />
+    <Visit lang={lang} />
+    <MenuBand lang={lang} />
+    <GalleryGrid lang={lang} variant="preview" />
+    <Reviews lang={lang} />
+    <Location lang={lang} />
+    <section class="section" id="bitacora">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">{t.blog.kicker}</p>
+          <h2 class="title">{t.blog.title}</h2>
+          <hr class="rule" />
+          <p class="lede">{t.blog.lede}</p>
+        </div>
+        <BlogCards lang={lang} posts={posts} featured />
+        <p style="margin-top:1.4rem"><a class="btn btn-ink" href={r.blog}>{t.blog.all}</a></p>
+      </div>
+    </section>
+  </main>
+</Base>

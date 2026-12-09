@@ -1,0 +1,64 @@
+---
+import { routes, useT, type Lang } from '../i18n/ui';
+import { addressLine, site, socials } from '../data/site';
+import { withBase } from '../lib/base';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const r = routes(lang);
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href={r.home}>
+        <img src={withBase('/brand/logo-white.webp')} alt={site.name} width="630" height="294" />
+      </a>
+      <p>{t.footer.follow}</p>
+      <ul class="socials">
+        {socials.map((item) => (
+          <li><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">{t.footer.visit}</p>
+      <p>{addressLine()}</p>
+      <p>{t.hero.hours}</p>
+      <ul class="footer-links">
+        <li><a href={site.phoneTel}>{site.phoneDisplay}</a></li>
+        <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        {site.emails.map((email) => (
+          <li><a href={`mailto:${email}`}>{email}</a></li>
+        ))}
+      </ul>
+    </div>
+    <nav aria-label={t.footer.explore}>
+      <p class="footer-title">{t.footer.explore}</p>
+      <ul class="footer-links">
+        <li><a href={r.about}>{t.nav.about}</a></li>
+        <li><a href={r.menu}>{t.nav.menu}</a></li>
+        <li><a href={r.gallery}>{t.nav.gallery}</a></li>
+        <li><a href={r.blog}>{t.nav.blog}</a></li>
+        <li><a href={r.reviews}>{t.nav.reviews}</a></li>
+        <li><a href={r.location}>{t.nav.location}</a></li>
+        <li><a href={site.billingUrl} target="_blank" rel="noopener noreferrer">{t.nav.billing}</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer-title">{t.menu.title}</p>
+      <ul class="footer-links">
+        <li><a href={site.menus.es}>{t.menu.openEs}</a></li>
+        <li><a href={site.menus.en}>{t.menu.openEn}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap fine">
+    <p>{t.footer.rights} {site.legalName} {year}</p>
+    <p>{t.footer.note}</p>
+  </div>
+</footer>

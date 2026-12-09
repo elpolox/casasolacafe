@@ -1,0 +1,68 @@
+---
+import { site } from '../data/site';
+import { routes, useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  embedded?: boolean;
+}
+const { lang, embedded = false } = Astro.props;
+const t = useT(lang);
+const r = routes(lang);
+const initial = lang;
+---
+
+<section class="section" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">{t.menu.kicker}</p>
+      {embedded ? <h1 class="title">{t.menu.title}</h1> : <h2 class="title">{t.menu.title}</h2>}
+      <hr class="rule" />
+      <p class="lede">{t.menu.lede}</p>
+      <p class="lede">{t.menu.aside}</p>
+    </div>
+
+    {
+      embedded ? (
+        <div data-pdf={initial}>
+          <div class="pdf-switch" role="tablist" aria-label={t.menu.title}>
+            <button type="button" role="tab" data-pdf-tab="es" data-src={site.menus.es} data-title={t.menu.embedTitleEs} aria-selected={initial === 'es' ? 'true' : 'false'}>
+              {t.menu.tabEs}
+            </button>
+            <button type="button" role="tab" data-pdf-tab="en" data-src={site.menus.en} data-title={t.menu.embedTitleEn} aria-selected={initial === 'en' ? 'true' : 'false'}>
+              {t.menu.tabEn}
+            </button>
+          </div>
+          <div data-pdf-links="es" hidden={initial !== 'es'}>
+            <div class="btns">
+              <a class="btn btn-ink" href={site.menus.es} target="_blank" rel="noopener">{t.menu.openEs}</a>
+            </div>
+          </div>
+          <div data-pdf-links="en" hidden={initial !== 'en'}>
+            <div class="btns">
+              <a class="btn btn-ink" href={site.menus.en} target="_blank" rel="noopener">{t.menu.openEn}</a>
+            </div>
+          </div>
+          <p class="lede pdf-mobile-note" style="margin-top:1rem">{t.menu.mobileNote}</p>
+          <iframe class="pdf-frame" src="about:blank" title={initial === 'es' ? t.menu.embedTitleEs : t.menu.embedTitleEn}></iframe>
+        </div>
+      ) : (
+        <div class="menu-cards">
+          <a class="menu-card reveal" href={site.menus.es}>
+            <strong>{t.menu.tabEs}</strong>
+            <span>{t.menu.openEs}</span>
+          </a>
+          <a class="menu-card reveal" href={site.menus.en}>
+            <strong>{t.menu.tabEn}</strong>
+            <span>{t.menu.openEn}</span>
+          </a>
+        </div>
+      )
+    }
+    {!embedded && (
+      <p style="margin-top:1.2rem">
+        <a class="btn btn-ink" href={r.menu}>{t.menu.pageCta}</a>
+      </p>
+    )}
+  </div>
+</section>

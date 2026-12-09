@@ -1,0 +1,25 @@
+---
+import GalleryGrid from '../components/GalleryGrid.astro';
+import Base from '../layouts/Base.astro';
+import { routes, useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const r = routes(lang);
+---
+
+<Base
+  lang={lang}
+  title={t.meta.galleryTitle}
+  description={t.meta.galleryDescription}
+  pathname={r.gallery}
+  alternateEs={routes('es').gallery}
+  alternateEn={routes('en').gallery}
+>
+  <main id="contenido">
+    <GalleryGrid lang={lang} variant="full" />
+  </main>
+</Base>

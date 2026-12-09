@@ -1,0 +1,70 @@
+---
+import { routes, useT, type Lang } from '../i18n/ui';
+import { site } from '../data/site';
+import { withBase } from '../lib/base';
+
+interface Props {
+  lang: Lang;
+  pathname: string;
+  alternateHref: string;
+}
+
+const { lang, pathname, alternateHref } = Astro.props;
+const t = useT(lang);
+const r = routes(lang);
+const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+const homePath = r.home;
+const current = (href: string) => (path === href ? 'page' : undefined);
+
+const links = [
+  { href: r.home, label: t.nav.home, current: current(homePath) },
+  { href: r.about, label: t.nav.about },
+  { href: r.menu, label: t.nav.menu, current: current(r.menu) },
+  { href: r.gallery, label: t.nav.gallery, current: current(r.gallery) },
+  { href: r.blog, label: t.nav.blog, current: path.includes('/blog/') ? 'page' : undefined },
+  { href: r.location, label: t.nav.location },
+];
+---
+
+<a class="skip" href="#contenido">{t.skip}</a>
+<header class="site-header" data-header>
+  <div class="wrap nav">
+    <a class="logo" href={r.home}>
+      <img src={withBase('/brand/logo-white.webp')} alt={site.name} width="630" height="294" />
+    </a>
+    <div class="nav-tools">
+      <a class="lang-switch" href={alternateHref} hreflang={lang === 'es' ? 'en' : 'es'} lang={lang === 'es' ? 'en' : 'es'}>
+        {t.otherLangLabel}
+      </a>
+      <button
+        class="nav-toggle"
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="nav-panel"
+        data-open-label={t.openMenu}
+        data-close-label={t.closeMenu}
+        data-open-word={t.nav.menu}
+        data-close-word={t.navClose}
+        aria-label={t.openMenu}
+      >
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span data-nav-label>{t.nav.menu}</span>
+      </button>
+    </div>
+    <ul class="nav-links" id="nav-panel" data-nav-panel>
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={link.current}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={site.billingUrl} target="_blank" rel="noopener noreferrer">{t.nav.billing}</a>
+      </li>
+    </ul>
+  </div>
+</header>

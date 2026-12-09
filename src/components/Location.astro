@@ -1,0 +1,42 @@
+---
+import { addressLine, site } from '../data/site';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const line = addressLine();
+---
+
+<section class="section band-dark" id="ubicacion">
+  <div class="wrap location-grid">
+    <div class="reveal">
+      <p class="kicker">{t.location.kicker}</p>
+      <h2 class="title">{t.location.title}</h2>
+      <hr class="rule" />
+      <p class="address">{line}</p>
+      <ul class="contact-list">
+        <li><a href={site.phoneTel}>{t.visit.phone}: {site.phoneDisplay}</a></li>
+        <li><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">{t.visit.whatsapp}</a></li>
+        {site.emails.map((email) => (
+          <li><a href={`mailto:${email}`}>{email}</a></li>
+        ))}
+      </ul>
+      <p class="lede">{t.location.help}</p>
+      <div class="btns">
+        <a class="btn" href={site.mapsUrl} target="_blank" rel="noopener noreferrer">{t.location.maps}</a>
+        <button class="btn btn-ghost" type="button" data-copy={line} data-copied={t.location.copied}>{t.location.copy}</button>
+      </div>
+      <p class="sr" aria-live="polite" data-copy-live></p>
+    </div>
+    <iframe
+      class="map-frame reveal"
+      title={t.location.mapTitle}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      src={site.mapsEmbed}
+    ></iframe>
+  </div>
+</section>

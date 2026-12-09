@@ -1,0 +1,44 @@
+---
+import { routes, useT, type Lang } from '../i18n/ui';
+import { withBase } from '../lib/base';
+import type { heroImages } from '../lib/media';
+
+interface Props {
+  lang: Lang;
+  hero: Awaited<ReturnType<typeof heroImages>>;
+}
+
+const { lang, hero } = Astro.props;
+const t = useT(lang);
+const r = routes(lang);
+const { shot, desktop, mobile } = hero;
+---
+
+<section class="hero" id="inicio">
+  <div class="hero-media">
+    <picture>
+      <source media="(max-width: 899px)" srcset={mobile.src} width={mobile.attributes.width} height={mobile.attributes.height} />
+      <img
+        src={desktop.src}
+        width={desktop.attributes.width}
+        height={desktop.attributes.height}
+        alt={shot.alt[lang]}
+        data-parallax
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <p class="hero-caption">{t.hero.photoCaption}</p>
+  </div>
+  <div class="hero-panel">
+    <p class="kicker">{t.hero.kicker}</p>
+    <img class="hero-logo" src={withBase('/brand/logo-white.webp')} alt="" width="630" height="294" />
+    <h1>{t.hero.title}</h1>
+    <p class="lede">{t.hero.lede}</p>
+    <div class="btns">
+      <a class="btn" href={r.menu}>{t.hero.menu}</a>
+      <a class="btn btn-ghost" href={r.location}>{t.hero.map}</a>
+    </div>
+    <p class="hero-hours">{t.hero.hours}</p>
+  </div>
+</section>

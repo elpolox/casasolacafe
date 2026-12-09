@@ -1,0 +1,59 @@
+---
+import { getImage } from 'astro:assets';
+import { galleryById } from '../data/gallery';
+import { formatDate, readingMinutes, type Post } from '../lib/blog';
+import { routes, tagLabel, useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  posts: Post[];
+  featured?: boolean;
+}
+const { lang, posts, featured = false } = Astro.props;
+const t = useT(lang);
+const r = routes(lang);
+
+const cards = await Promise.all(
+  posts.map(async (post) => {
+    const shot = galleryById(post.data.cover);
+    const image = shot
+      ? await getImage({ src: shot.src, width: 900, format: 'webp', quality: 72 })
+      : null;
+    return {
+      post,
+      image,
+      alt: shot?.alt[lang] ?? post.data.title,
+    };
+  }),
+);
+---
+
+<div class:list={['cards', featured && 'cards-3']}>
+  {
+    cards.map(({ post, image, alt }) => (
+      <a class="card reveal" href={r.post(post.data.slug)}>
+        {image && (
+          <img
+            src={image.src}
+            width={image.attributes.width}
+            height={image.attributes.height}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+        <div class="card-body">
+          <div class="card-meta">
+            <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{formatDate(post.data.pubDate, lang)}</time>
+            <span>{readingMinutes(post.body)} {t.blog.reading}</span>
+          </div>
+          <h3>{post.data.title}</h3>
+          <p>{post.data.description}</p>
+          <div class="tag-row">
+            {post.data.tags.slice(0, 2).map((tag) => <span class="tag">{tagLabel(lang, tag)}</span>)}
+          </div>
+        </div>
+      </a>
+    ))
+  }
+</div>

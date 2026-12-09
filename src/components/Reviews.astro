@@ -1,0 +1,57 @@
+---
+import { badges, reviews } from '../data/site';
+import { useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<section class="section" id="testimonios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="kicker">{t.reviews.kicker}</p>
+      <h2 class="title">{t.reviews.title}</h2>
+      <hr class="rule" />
+      <p class="lede">{t.reviews.lede}</p>
+    </div>
+    <div class="quotes">
+      {
+        reviews.map((review) => (
+          <figure class="quote reveal">
+            <p lang="en">{review.quote}</p>
+            <footer>
+              <img src={review.photo} alt="" width="56" height="56" loading="lazy" />
+              <div>
+                <strong>{review.name}</strong>
+                <div class="lang-note">{t.reviews.inEnglish}</div>
+                <a href={review.href} target="_blank" rel="noopener noreferrer">{t.reviews.onYelp}</a>
+              </div>
+            </footer>
+          </figure>
+        ))
+      }
+    </div>
+    <h3 class="title" style="font-size:clamp(1.8rem,3vw,2.6rem);margin:2.4rem 0 0.4rem">{t.reviews.awards}</h3>
+    <ul class="badges">
+      {
+        badges.map((badge) => (
+          <li class="reveal">
+            <figure>
+              {badge.href ? (
+                <a href={badge.href} target="_blank" rel="noopener noreferrer">
+                  <img src={badge.src} alt={badge.alt} width={badge.width} height={badge.height} loading="lazy" />
+                </a>
+              ) : (
+                <img src={badge.src} alt={badge.alt} width={badge.width} height={badge.height} loading="lazy" />
+              )}
+              <figcaption>{badge.caption}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

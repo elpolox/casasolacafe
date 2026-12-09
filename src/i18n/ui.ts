@@ -1,0 +1,341 @@
+import { withBase } from '../lib/base';
+
+export type Lang = 'es' | 'en';
+
+export const ui = {
+  es: {
+    langName: 'Español',
+    otherLang: 'en' as Lang,
+    otherLangLabel: 'English',
+    skip: 'Saltar al contenido',
+    navLabel: 'Principal',
+    openMenu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
+    navClose: 'Cerrar',
+    nav: {
+      home: 'Inicio',
+      about: 'Nosotros',
+      menu: 'Menú',
+      gallery: 'Galería',
+      blog: 'Bitácora',
+      location: 'Ubicación',
+      reviews: 'Testimonios',
+      hours: 'Horarios',
+      billing: 'Facturación',
+    },
+    hero: {
+      kicker: 'Cabo San Lucas · desde 2009',
+      title: 'Cafe & Brunch, Breakfast & Coffee',
+      lede: 'Desayunos, brunch y café en el centro. Un lugar agradable para empezar el día.',
+      menu: 'Ver menú',
+      map: 'Cómo llegar',
+      hours: 'Lunes a sábado · 7:30 AM – 13:30 · domingo cerrado',
+      photoCaption: 'La mesa de la mañana',
+    },
+    about: {
+      kicker: 'La casa',
+      title: '¿Quiénes somos?',
+      since: 'Desde 2009',
+      photoCaption: 'El comedor, sobre Miguel Hidalgo',
+    },
+    visit: {
+      kicker: 'La visita',
+      title: 'Horario, servicio y cómo pagar',
+      kitchen: 'Cocina y barra de cafés',
+      today: 'Hoy',
+      closedLabel: 'Cerrado',
+      servicesTitle: 'Servicios',
+      payTitle: 'Formas de pago',
+      groupLead: 'Grupos de 5 a 15 personas, con un día de anticipación. Llama o escribe para reservar.',
+      phone: 'Teléfono',
+      whatsapp: 'WhatsApp',
+      email: 'Correo',
+      waFloat: 'Escribir por WhatsApp',
+    },
+    menu: {
+      kicker: 'La carta',
+      title: 'Nuestro menú',
+      lede: 'Descárgalo, imprímelo o simplemente guárdalo en tu celular.',
+      aside: 'En cualquier momento te puede dar hambre.',
+      openEs: 'Menú en español (PDF)',
+      openEn: 'Menú en inglés (PDF)',
+      pageCta: 'Abrir la carta',
+      embedTitleEs: 'Menú de Casasola Café en español',
+      embedTitleEn: 'Menú de Casasola Café en inglés',
+      tabEs: 'Español',
+      tabEn: 'English',
+      download: 'Descargar PDF',
+      open: 'Abrir PDF',
+      mobileNote: 'En el teléfono, el PDF se abre en una pestaña para que puedas ampliarlo con calma.',
+    },
+    gallery: {
+      kicker: 'La mesa',
+      title: 'Galería',
+      lede: 'Luz de mañana, madera y la mesa puesta. Toca una foto para verla grande.',
+      all: 'Todas',
+      more: 'Ver la galería completa',
+      close: 'Cerrar',
+      prev: 'Foto anterior',
+      next: 'Foto siguiente',
+      dialog: 'Visor de fotos',
+      moods: {
+        oro: 'Luz de oro',
+        ventana: 'Ventana',
+        vela: 'A la vela',
+        mesa: 'Desde arriba',
+        casa: 'La casa',
+        fiesta: 'Fiesta',
+        bebidas: 'Bebidas',
+        cafe: 'Café',
+        postres: 'Postres',
+      },
+    },
+    reviews: {
+      kicker: 'De boca en boca',
+      title: 'Testimonios',
+      lede: 'No hay mejor publicidad que la recomendación de boca en boca. Conozca las opiniones de nuestros clientes.',
+      inEnglish: 'En inglés, tal como se publicó',
+      onYelp: 'Ver en Yelp',
+      awards: 'Reconocimientos',
+    },
+    location: {
+      kicker: 'El centro',
+      title: 'Ubicación',
+      help: 'Si tienes un smartphone, en la aplicación de mapas de Google o Apple puedes buscarnos como “Casasola Café & Brunch”. Te desplegará la ubicación y las indicaciones de cómo llegar.',
+      maps: 'Abrir en Google Maps',
+      copy: 'Copiar dirección',
+      copied: 'Dirección copiada',
+      mapTitle: 'Mapa de Casasola Café & Brunch',
+    },
+    blog: {
+      kicker: 'La bitácora',
+      title: 'Notas de café',
+      lede: 'Textos para leer con calma: orígenes, preparación, café mexicano y cómo acompañar la taza con el brunch.',
+      all: 'Todas las notas',
+      reading: 'min de lectura',
+      related: 'Sigue la taza',
+      tags: 'Temas',
+      empty: 'Todavía no hay notas con este tema.',
+      by: 'Casasola Café & Brunch',
+      back: 'Volver a la bitácora',
+      translation: 'Read in English',
+    },
+    footer: {
+      follow: 'Síguenos en redes',
+      explore: 'Explorar',
+      visit: 'Visítanos',
+      rights: 'Todos los derechos reservados',
+      note: 'Teléfono y WhatsApp: 624 143 4616.',
+    },
+    meta: {
+      homeTitle: 'Casasola Café & Brunch | Desayuno y café en Cabo San Lucas',
+      homeDescription:
+        'Desayunos, brunch y café en el centro de Cabo San Lucas. En servicio desde 2009. Lunes a sábado de 7:30 AM a 13:30. Domingo cerrado.',
+      menuTitle: 'Menú | Casasola Café & Brunch',
+      menuDescription:
+        'Menú de Casasola Café & Brunch en español y en inglés, para descargar o guardar en el celular.',
+      galleryTitle: 'Galería | Casasola Café & Brunch',
+      galleryDescription:
+        'Fotos de desayunos, café y el comedor de Casasola Café & Brunch en Cabo San Lucas.',
+      blogTitle: 'Bitácora | Casasola Café & Brunch',
+      blogDescription:
+        'Notas sobre el origen del café, cómo prepararlo, el café mexicano y el brunch.',
+      notFoundTitle: 'Página no encontrada | Casasola Café',
+      notFound: 'Esa página no está en la casa.',
+      homeAgain: 'Volver al inicio',
+    },
+  },
+  en: {
+    langName: 'English',
+    otherLang: 'es' as Lang,
+    otherLangLabel: 'Español',
+    skip: 'Skip to content',
+    navLabel: 'Primary',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    navClose: 'Close',
+    nav: {
+      home: 'Home',
+      about: 'About',
+      menu: 'Menu',
+      gallery: 'Gallery',
+      blog: 'Journal',
+      location: 'Location',
+      reviews: 'Reviews',
+      hours: 'Hours',
+      billing: 'Invoicing',
+    },
+    hero: {
+      kicker: 'Cabo San Lucas · since 2009',
+      title: 'Cafe & Brunch, Breakfast & Coffee',
+      lede: 'Breakfast, brunch, and coffee downtown. A pleasant place to start the day.',
+      menu: 'See the menu',
+      map: 'How to get here',
+      hours: 'Monday to Saturday · 7:30 AM – 1:30 PM · Sunday closed',
+      photoCaption: 'The morning table',
+    },
+    about: {
+      kicker: 'The house',
+      title: 'Who we are',
+      since: 'Since 2009',
+      photoCaption: 'The dining room, on Miguel Hidalgo',
+    },
+    visit: {
+      kicker: 'The visit',
+      title: 'Hours, service, and how to pay',
+      kitchen: 'Kitchen and coffee bar',
+      today: 'Today',
+      closedLabel: 'Closed',
+      servicesTitle: 'Services',
+      payTitle: 'Payment methods',
+      groupLead: 'Groups of 5 to 15, reserved at least one day ahead. Call or write to book.',
+      phone: 'Phone',
+      whatsapp: 'WhatsApp',
+      email: 'Email',
+      waFloat: 'Message us on WhatsApp',
+    },
+    menu: {
+      kicker: 'The menu',
+      title: 'Our menu',
+      lede: 'Download it, print it, or simply keep it on your phone.',
+      aside: 'You might get hungry at any moment.',
+      openEs: 'Menu in Spanish (PDF)',
+      openEn: 'Menu in English (PDF)',
+      pageCta: 'Open the menu',
+      embedTitleEs: 'Casasola Café menu in Spanish',
+      embedTitleEn: 'Casasola Café menu in English',
+      tabEs: 'Español',
+      tabEn: 'English',
+      download: 'Download PDF',
+      open: 'Open PDF',
+      mobileNote: 'On a phone, the PDF opens in a tab so you can pinch to zoom.',
+    },
+    gallery: {
+      kicker: 'The table',
+      title: 'Gallery',
+      lede: 'Morning light, wood, and the table set. Tap a photo to see it large.',
+      all: 'All',
+      more: 'See the full gallery',
+      close: 'Close',
+      prev: 'Previous photo',
+      next: 'Next photo',
+      dialog: 'Photo viewer',
+      moods: {
+        oro: 'Golden light',
+        ventana: 'Window',
+        vela: 'Candlelight',
+        mesa: 'Overhead',
+        casa: 'The house',
+        fiesta: 'Fiesta',
+        bebidas: 'Drinks',
+        cafe: 'Coffee',
+        postres: 'Desserts',
+      },
+    },
+    reviews: {
+      kicker: 'Word of mouth',
+      title: 'Reviews',
+      lede: 'There is no better publicity than a personal recommendation. Read what guests have written.',
+      inEnglish: 'Published in English',
+      onYelp: 'See on Yelp',
+      awards: 'Awards',
+    },
+    location: {
+      kicker: 'Downtown',
+      title: 'Location',
+      help: 'On a phone, search “Casasola Café & Brunch” in Google Maps or Apple Maps. You will get the pin and directions.',
+      maps: 'Open in Google Maps',
+      copy: 'Copy address',
+      copied: 'Address copied',
+      mapTitle: 'Map of Casasola Café & Brunch',
+    },
+    blog: {
+      kicker: 'The journal',
+      title: 'Coffee notes',
+      lede: 'Unhurried reading: origins, brewing, Mexican coffee, and how to pair a cup with brunch.',
+      all: 'All notes',
+      reading: 'min read',
+      related: 'Keep the cup going',
+      tags: 'Topics',
+      empty: 'No notes with this topic yet.',
+      by: 'Casasola Café & Brunch',
+      back: 'Back to the journal',
+      translation: 'Leer en español',
+    },
+    footer: {
+      follow: 'Follow along',
+      explore: 'Explore',
+      visit: 'Visit',
+      rights: 'All rights reserved',
+      note: 'Phone and WhatsApp: 624 143 4616.',
+    },
+    meta: {
+      homeTitle: 'Casasola Café & Brunch | Breakfast & Coffee in Cabo San Lucas',
+      homeDescription:
+        'Breakfast, brunch, and coffee in downtown Cabo San Lucas. In service since 2009. Monday to Saturday, 7:30 AM to 1:30 PM. Sunday closed.',
+      menuTitle: 'Menu | Casasola Café & Brunch',
+      menuDescription: 'Casasola Café & Brunch menu in Spanish and English, to download or keep on your phone.',
+      galleryTitle: 'Gallery | Casasola Café & Brunch',
+      galleryDescription: 'Photos of breakfast, coffee, and the dining room at Casasola Café & Brunch in Cabo San Lucas.',
+      blogTitle: 'Journal | Casasola Café & Brunch',
+      blogDescription: 'Notes on coffee origins, brewing, Mexican coffee, and brunch.',
+      notFoundTitle: 'Page not found | Casasola Café',
+      notFound: 'That page is not in the house.',
+      homeAgain: 'Back to the start',
+    },
+  },
+} as const;
+
+export type Copy = (typeof ui)['es'];
+
+export function useT(lang: Lang): Copy {
+  return ui[lang] as Copy;
+}
+
+export function routes(lang: Lang) {
+  const en = lang === 'en';
+  const home = en ? '/en/' : '/';
+  return {
+    home: withBase(home),
+    menu: withBase(en ? '/en/menu/' : '/menu/'),
+    gallery: withBase(en ? '/en/gallery/' : '/galeria/'),
+    blog: withBase(en ? '/en/blog/' : '/blog/'),
+    about: withBase(`${home}#nosotros`),
+    hours: withBase(`${home}#horarios`),
+    reviews: withBase(`${home}#testimonios`),
+    location: withBase(`${home}#ubicacion`),
+    post: (slug: string) => withBase(en ? `/en/blog/${slug}/` : `/blog/${slug}/`),
+    tag: (tag: string) => withBase(en ? `/en/blog/tag/${tag}/` : `/blog/etiqueta/${tag}/`),
+  };
+}
+
+export const tagLabels: Record<Lang, Record<string, string>> = {
+  es: {
+    origenes: 'Orígenes',
+    preparacion: 'Preparación',
+    mexico: 'Café mexicano',
+    cultura: 'Cultura',
+    maridaje: 'Maridaje',
+    brunch: 'Brunch',
+  },
+  en: {
+    origenes: 'Origins',
+    preparacion: 'Brewing',
+    mexico: 'Mexican coffee',
+    cultura: 'Culture',
+    maridaje: 'Pairing',
+    brunch: 'Brunch',
+  },
+};
+
+export function tagLabel(lang: Lang, key: string): string {
+  return tagLabels[lang][key] ?? key;
+}
+
+export function htmlLang(lang: Lang): string {
+  return lang === 'es' ? 'es-MX' : 'en';
+}
+
+export function ogLocale(lang: Lang): string {
+  return lang === 'es' ? 'es_MX' : 'en_US';
+}

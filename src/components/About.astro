@@ -1,0 +1,56 @@
+---
+import { getImage } from 'astro:assets';
+import interior from '../assets/gallery/casa-interior.webp';
+import latte from '../assets/gallery/cafe-latte.jpg';
+import { about } from '../data/site';
+import { useT, type Lang } from '../i18n/ui';
+import { withBase } from '../lib/base';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const photo = await getImage({ src: interior, width: 1400, format: 'webp', quality: 75 });
+const cup = await getImage({ src: latte, width: 720, format: 'webp', quality: 74 });
+---
+
+<section class="section" id="nosotros">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <p class="kicker">{t.about.kicker}</p>
+      <img src={withBase('/brand/logo-color.webp')} alt="" width="360" height="168" class="brand-mark" />
+      <h2 class="title">{t.about.title}</h2>
+      <hr class="rule" />
+      <p class="since">2009 <span>{t.about.since}</span></p>
+      <div class="about-copy">
+        {about[lang].map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <figure class="polaroid reveal">
+        <img
+          src={cup.src}
+          width={cup.attributes.width}
+          height={cup.attributes.height}
+          alt={lang === 'es'
+            ? 'Latte en un jarrito de barro, en un marco polaroid de Casasola que dice Me latte'
+            : 'A latte in a clay jarrito, in a Casasola polaroid frame captioned Me latte'}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </div>
+    <figure class="frame reveal">
+      <img
+        src={photo.src}
+        width={photo.attributes.width}
+        height={photo.attributes.height}
+        alt={lang === 'es'
+          ? 'Interior de Casasola Café: mesas, sillas de herrería y puertas de madera en Cabo San Lucas'
+          : 'Inside Casasola Café: tables, iron chairs, and wood doors in Cabo San Lucas'}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>{t.about.photoCaption}</figcaption>
+    </figure>
+  </div>
+</section>

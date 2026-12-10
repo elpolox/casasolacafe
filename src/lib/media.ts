@@ -2,8 +2,8 @@ import { getImage } from 'astro:assets';
 import { galleryById, type GalleryItem } from '../data/gallery';
 
 export async function heroImages() {
-  const shot = galleryById('brunch-omelette-cenital');
-  if (!shot) throw new Error('Missing hero photo brunch-omelette-cenital');
+  const shot = galleryById('crepa');
+  if (!shot) throw new Error('Missing hero photo crepa');
   const [desktop, mobile] = await Promise.all([
     getImage({
       src: shot.src,

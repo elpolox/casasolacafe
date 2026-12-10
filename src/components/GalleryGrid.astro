@@ -15,6 +15,7 @@ const source = variant === 'preview'
   : gallery;
 const prepared = await Promise.all(source.map((item) => optimize(item)));
 const moods: Mood[] = ['oro', 'ventana', 'vela', 'mesa', 'casa', 'fiesta', 'bebidas', 'cafe', 'postres'];
+const showFilters = variant === 'full' && source.some((item) => item.moods.length > 0);
 ---
 
 <section class="section" id="galeria">
@@ -27,7 +28,7 @@ const moods: Mood[] = ['oro', 'ventana', 'vela', 'mesa', 'casa', 'fiesta', 'bebi
     </div>
 
     {
-      variant === 'full' && (
+      showFilters && (
         <ul class="filters" data-filters>
           <li>
             <button type="button" data-mood="all" aria-pressed="true">{t.gallery.all}</button>

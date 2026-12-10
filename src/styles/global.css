@@ -882,6 +882,20 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 }
 .prose ul, .prose ol { padding-left: 1.2rem; }
 .prose a { font-weight: 700; }
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.2rem;
+  font-size: 1.02rem;
+}
+.prose th,
+.prose td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 0.45rem 0.4rem 0.45rem 0;
+  vertical-align: top;
+}
+.prose th { font-family: var(--sans); font-weight: 700; }
 .prose > p:first-of-type::first-letter {
   float: left;
   font-family: var(--serif);

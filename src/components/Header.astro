@@ -17,12 +17,12 @@ const homePath = r.home;
 const current = (href: string) => (path === href ? 'page' : undefined);
 
 const links = [
-  { href: r.home, label: t.nav.home, current: current(homePath) },
-  { href: r.about, label: t.nav.about },
-  { href: r.menu, label: t.nav.menu, current: current(r.menu) },
-  { href: r.gallery, label: t.nav.gallery, current: current(r.gallery) },
-  { href: r.blog, label: t.nav.blog, current: path.includes('/blog/') ? 'page' : undefined },
-  { href: r.location, label: t.nav.location },
+  { href: r.home, label: t.nav.home, spy: 'inicio', current: current(homePath) },
+  { href: r.about, label: t.nav.about, spy: 'nosotros' },
+  { href: r.menu, label: t.nav.menu, spy: 'menu', current: current(r.menu) },
+  { href: r.gallery, label: t.nav.gallery, spy: 'galeria', current: current(r.gallery) },
+  { href: r.blog, label: t.nav.blog, spy: 'bitacora', current: path.includes('/blog/') ? 'page' : undefined },
+  { href: r.location, label: t.nav.location, spy: 'ubicacion' },
 ];
 ---
 
@@ -56,7 +56,7 @@ const links = [
       {
         links.map((link) => (
           <li>
-            <a href={link.href} aria-current={link.current}>
+            <a href={link.href} data-spy={link.spy} aria-current={link.current}>
               {link.label}
             </a>
           </li>

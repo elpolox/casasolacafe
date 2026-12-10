@@ -43,7 +43,9 @@ const moods: Mood[] = ['oro', 'ventana', 'vela', 'mesa', 'casa', 'fiesta', 'bebi
 
     <div class="mosaic">
       {
-        prepared.map(({ item, full, small }, index) => (
+        prepared.map(({ item, full, small }, index) => {
+          const caption = item.caption?.[lang]?.trim() ?? '';
+          return (
           <button
             type="button"
             class:list={['tile', item.layout, 'reveal']}
@@ -51,7 +53,7 @@ const moods: Mood[] = ['oro', 'ventana', 'vela', 'mesa', 'casa', 'fiesta', 'bebi
             data-moods={item.moods.join(',')}
             data-full={full.src}
             data-alt={item.alt[lang]}
-            data-caption={item.caption[lang]}
+            data-caption={caption || undefined}
           >
             <img
               src={small.src}
@@ -63,9 +65,10 @@ const moods: Mood[] = ['oro', 'ventana', 'vela', 'mesa', 'casa', 'fiesta', 'bebi
               loading={index === 0 ? 'eager' : 'lazy'}
               decoding="async"
             />
-            <span class="tile-caption" aria-hidden="true">{item.caption[lang]}</span>
+            {caption && <span class="tile-caption" aria-hidden="true">{caption}</span>}
           </button>
-        ))
+          );
+        })
       }
     </div>
 

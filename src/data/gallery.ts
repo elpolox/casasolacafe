@@ -39,7 +39,8 @@ export type GalleryItem = {
   id: string;
   src: ImageMetadata;
   alt: { es: string; en: string };
-  caption: { es: string; en: string };
+  /** Omit, or leave blank, when a photo should render with no caption or overlay. */
+  caption?: { es: string; en: string };
   moods: Mood[];
   layout: TileLayout;
 };

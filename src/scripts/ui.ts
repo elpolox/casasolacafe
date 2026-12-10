@@ -32,6 +32,87 @@ function initNav(): void {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
+function initScrollSpy(): void {
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-spy]'));
+  if (!header || links.length < 2) return;
+
+  const pairs = links.flatMap((link) => {
+    const id = link.dataset.spy;
+    const section = id ? document.getElementById(id) : null;
+    return section ? [{ link, section }] : [];
+  });
+  // Home has every section. Menu, gallery, and blog pages keep the
+  // server-rendered aria-current instead of a one-section spy.
+  if (pairs.length < 2) return;
+  pairs.sort((a, b) => {
+    const pos = a.section.compareDocumentPosition(b.section);
+    if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+    if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+    return 0;
+  });
+
+  let active = '';
+  const apply = (id: string) => {
+    if (!id || id === active) return;
+    active = id;
+    links.forEach((link) => {
+      if (link.dataset.spy === id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  const headerOffset = () => {
+    const height = header.offsetHeight;
+    document.documentElement.style.setProperty('--spy-offset', `${height}px`);
+    return height;
+  };
+
+  const choose = () => {
+    const line = headerOffset() + 16;
+    let chosen = pairs[0].section.id;
+    for (const { section } of pairs) {
+      if (section.getBoundingClientRect().top <= line) chosen = section.id;
+    }
+    const doc = document.documentElement;
+    if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+      chosen = pairs[pairs.length - 1].section.id;
+    }
+    apply(chosen);
+  };
+
+  let observer = new IntersectionObserver(() => choose(), {
+    rootMargin: `-${headerOffset()}px 0px -40% 0px`,
+    threshold: [0, 0.25, 0.6, 1],
+  });
+  const observe = () => {
+    observer.disconnect();
+    const margin = headerOffset();
+    observer = new IntersectionObserver(() => choose(), {
+      rootMargin: `-${margin}px 0px -40% 0px`,
+      threshold: [0, 0.25, 0.6, 1],
+    });
+    pairs.forEach(({ section }) => observer.observe(section));
+    choose();
+  };
+
+  observe();
+  let frame = 0;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        choose();
+      });
+    },
+    { passive: true },
+  );
+  window.addEventListener('hashchange', choose);
+  window.addEventListener('resize', observe);
+}
+
 function initReveal(): void {
   const nodes = document.querySelectorAll('.reveal');
   if (!nodes.length || reduce) return;
@@ -130,7 +211,9 @@ function initLightbox(): void {
     const button = list[index];
     image.src = button.dataset.full || '';
     image.alt = button.dataset.alt || '';
-    caption.textContent = button.dataset.caption || '';
+    const text = button.dataset.caption || '';
+    caption.textContent = text;
+    caption.hidden = text.length === 0;
     count.textContent = `${index + 1} / ${list.length}`;
   };
 
@@ -232,6 +315,7 @@ function initPdf(): void {
 }
 
 initNav();
+initScrollSpy();
 initReveal();
 initParallax();
 initToday();
